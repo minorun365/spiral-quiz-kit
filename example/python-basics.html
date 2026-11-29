@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-drill="default">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -208,6 +208,69 @@ button,select{font:inherit}
   font-size:11.5px;display:flex;align-items:center;justify-content:center;margin-top:3px}
 .exp .deep{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:4px}
 
+
+/* ══ ガラスの見た目。build(theme='glass') のときだけ効く。
+   地は水色の色だまり＋右下の輪、面は透けるガラス、上下のバーもガラス、カードの見出しは半透明のグラデの帯。 */
+:root[data-drill="glass"]{
+  --blue-deep:#0d1b24; --blue:#0369a1; --blue-mid:#0284c7; --blue-bright:#06b6d4;
+  --blue-soft:#ecfeff; --blue-line:#cdeef5;
+  --blue-grad:linear-gradient(90deg,#1d6fd8,#0891b2);
+  --line-grad:linear-gradient(90deg,#0ea5e9,#06b6d4 50%,#22d3ee);
+  --band:linear-gradient(90deg,rgba(2,132,199,.9) 0%,rgba(8,145,178,.86) 50%,rgba(6,160,200,.8) 100%);
+  --band-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -6px rgba(8,100,130,.3);
+  --ink:#24343e; --sub:#3b4c57; --mut:#647b88; --line:rgba(160,195,210,.45); --hair:rgba(8,145,178,.16); --soft:rgba(241,247,250,.85);
+  --surface:rgba(255,255,255,.62); --glass-bar:rgba(255,255,255,.7);
+  --surface-shadow:0 14px 36px rgba(8,100,130,.08),inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(214,230,237,.95);
+  --head:"Toppan Bunkyu Midashi Gothic","Hiragino Sans","Noto Sans JP",sans-serif;
+  --blur:blur(22px) saturate(1.5);
+}
+:root[data-drill="glass"],:root[data-drill="glass"] body{background:#f1fafc}
+:root[data-drill="glass"] body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(52vw 46vw at 96% 100%,rgba(34,211,238,.30),transparent 70%),radial-gradient(40vw 34vw at 0% 0%,rgba(14,165,233,.08),transparent 70%),#f1fafc}
+:root[data-drill="glass"] body::after{content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;
+  width:min(46vw,560px);aspect-ratio:1;right:calc(min(46vw,560px) * -.38);bottom:calc(min(46vw,560px) * -.22);
+  background:conic-gradient(from 200deg,#0284c7,#06b6d4,#22d3ee,#a5f3fc,#ecfeff,#0284c7);
+  -webkit-mask:radial-gradient(circle,transparent 0 62%,#000 62.4%);mask:radial-gradient(circle,transparent 0 62%,#000 62.4%)}
+:root[data-drill="glass"] .app{z-index:1}
+/* 上のバー：帯にせず、ガラスの面に濃い文字。進み具合の線だけグラデ */
+:root[data-drill="glass"] .top{background:var(--glass-bar);color:var(--blue-deep);
+  box-shadow:inset 0 -1px 0 var(--hair);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+:root[data-drill="glass"] .top .ttl{font-family:var(--head);font-synthesis:none;letter-spacing:.04em}
+:root[data-drill="glass"] .top .cnt{color:var(--mut);opacity:1}
+:root[data-drill="glass"] .bar{background:rgba(8,145,178,.12);height:5px}
+:root[data-drill="glass"] .bar i{background:var(--line-grad)}
+/* カード：透けるガラスの面、見出しは半透明のグラデの帯＋白文字 */
+:root[data-drill="glass"] .card{background:var(--surface);border:0;border-radius:22px;box-shadow:var(--surface-shadow)}
+:root[data-drill="glass"] .card>h4{background:var(--band);color:#fff;border-bottom:0;box-shadow:var(--band-shadow);padding:10px 18px}
+:root[data-drill="glass"] .card>h4 span{color:rgba(255,255,255,.85)}
+:root[data-drill="glass"] .card-body{padding:16px 18px 18px}
+:root[data-drill="glass"] .opt{background:rgba(255,255,255,.78);border-color:var(--line)}
+:root[data-drill="glass"] .opt:hover{border-color:#7fd3e6}
+:root[data-drill="glass"] .opt .k{background:rgba(8,145,178,.1);color:var(--blue)}
+:root[data-drill="glass"] .opt.sel{border-color:var(--blue-bright);background:rgba(236,254,255,.95)}
+:root[data-drill="glass"] .opt.ok{border-color:var(--blue-mid);background:rgba(224,247,252,.95)}
+:root[data-drill="glass"] .opt.ok .k,:root[data-drill="glass"] .opt.ok .tag{background:var(--blue-mid);color:#fff}
+:root[data-drill="glass"] .opt.ng{background:rgba(253,234,234,.92)}
+:root[data-drill="glass"] .stem-code{background:rgba(246,250,252,.9)}
+:root[data-drill="glass"] .stem-tbl th{background:rgba(236,254,255,.85)}
+:root[data-drill="glass"] .scn{background:rgba(248,253,254,.8)}
+:root[data-drill="glass"] .exp{border-top-color:var(--hair)}
+:root[data-drill="glass"] .exp .deep,:root[data-drill="glass"] .done-grid div,:root[data-drill="glass"] .fig{background:rgba(236,248,251,.75)}
+:root[data-drill="glass"] .done-grid b{background:var(--line-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-drill="glass"] .dom-b,:root[data-drill="glass"] .multi-b{background:rgba(236,254,255,.9);color:var(--blue)}
+/* 下の操作バーとメニュー：ガラス。主ボタンはテーマのグラデ */
+:root[data-drill="glass"] .nav{background:var(--glass-bar);border-top:0;box-shadow:inset 0 1px 0 var(--hair);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+:root[data-drill="glass"] .nav button,:root[data-drill="glass"] .sp-acts button,:root[data-drill="glass"] .sp-list button,
+:root[data-drill="glass"] .seg button,:root[data-drill="glass"] .sheet select,:root[data-drill="glass"] .sheet .danger{background:rgba(255,255,255,.82)}
+:root[data-drill="glass"] .nav button.go,:root[data-drill="glass"] .sp-acts button.go{background:var(--blue-grad);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px rgba(8,100,130,.45)}
+:root[data-drill="glass"] .seg button.on{background:rgba(224,247,252,.95);border-color:var(--blue-mid);color:var(--blue)}
+:root[data-drill="glass"] .sheet{background:rgba(255,255,255,.9);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+:root[data-drill="glass"] .sheet-bg{background:rgba(13,27,36,.28)}
+@media (max-width:620px){
+  :root[data-drill="glass"] body::after{width:300px;right:-150px;bottom:-60px}
+}
 </style>
 </head>
 <body>

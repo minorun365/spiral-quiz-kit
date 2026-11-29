@@ -64,7 +64,7 @@ def auto_spiral(sections, per=10):
     return dict(rounds=rounds, dom={q['id']: s['title'] for s in sections for q in s['questions']})
 
 
-def build(Q, *, out, key, title, short, desc='', note='', rate_label='', mock=None, spiral=None, sync=None, icon=None):
+def build(Q, *, out, key, title, short, desc='', note='', rate_label='', mock=None, spiral=None, sync=None, icon=None, theme=None):
     """Q.SECTIONS から HTML を書き出す。
 
     out         書き出すファイル
@@ -76,6 +76,7 @@ def build(Q, *, out, key, title, short, desc='', note='', rate_label='', mock=No
     spiral      周回を自分で決めるとき dict(rounds=[[id, ...], ...], dom={id: '分野名'})。省略すると auto_spiral
     sync        端末間で同期するとき dict(url='https://…/state/my-quiz', headers={...})。省略するとブラウザにだけ保存
     icon        ホーム画面のアイコン（out からの相対パス）
+    theme       'glass' で水色のガラスの見た目にする。省略すると既定の配色
     """
     sections_src = Q.SECTIONS
     probs = check(sections_src)
@@ -109,7 +110,8 @@ def build(Q, *, out, key, title, short, desc='', note='', rate_label='', mock=No
     tpl = (KIT / 'template.html').read_text(encoding='utf-8')
     html = (tpl.replace('__ICON_TAG__', f'<link rel="apple-touch-icon" href="{esc(icon)}">' if icon else '')
             .replace('__TITLE__', esc(title)).replace('__SHORT__', esc(short)).replace('__DESC__', esc(desc))
-            .replace('__NOTE__', esc(note)).replace('__DATA__', data))
+            .replace('__NOTE__', esc(note)).replace('__DATA__', data)
+            .replace('__THEME__', theme or 'default').replace('__THEMECOLOR__', '#f1fafc' if theme == 'glass' else '#0f5c58'))
     out = pathlib.Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding='utf-8')
