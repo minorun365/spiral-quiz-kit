@@ -214,6 +214,8 @@ button,select{font:inherit}
 :root[data-drill="glass"]{
   --blue-deep:#0d1b24; --blue:#0369a1; --blue-mid:#0284c7; --blue-bright:#06b6d4;
   --blue-soft:#ecfeff; --blue-line:#cdeef5;
+  /* 不正解の色は山吹。赤は水色の地と喧嘩する。バッジは白文字が読めないので濃い茶の文字にする */
+  --red:#946200; --red-soft:rgba(255,249,222,.92); --red-line:#ecd27c; --ng-badge:#f2b705; --ng-ink:#4a3600;
   --blue-grad:linear-gradient(90deg,#1d6fd8,#0891b2);
   --line-grad:linear-gradient(90deg,#0ea5e9,#06b6d4 50%,#22d3ee);
   --band:linear-gradient(90deg,rgba(2,132,199,.9) 0%,rgba(8,145,178,.86) 50%,rgba(6,160,200,.8) 100%);
@@ -250,7 +252,7 @@ button,select{font:inherit}
 :root[data-drill="glass"] .opt.sel{border-color:var(--blue-bright);background:rgba(236,254,255,.95)}
 :root[data-drill="glass"] .opt.ok{border-color:var(--blue-mid);background:rgba(224,247,252,.95)}
 :root[data-drill="glass"] .opt.ok .k,:root[data-drill="glass"] .opt.ok .tag{background:var(--blue-mid);color:#fff}
-:root[data-drill="glass"] .opt.ng{background:rgba(253,234,234,.92)}
+:root[data-drill="glass"] .opt.ng{background:var(--red-soft)}
 :root[data-drill="glass"] .stem-code{background:rgba(246,250,252,.9)}
 :root[data-drill="glass"] .stem-tbl th{background:rgba(236,254,255,.85)}
 :root[data-drill="glass"] .scn{background:rgba(248,253,254,.8)}
@@ -268,6 +270,42 @@ button,select{font:inherit}
 :root[data-drill="glass"] .seg button.on{background:rgba(224,247,252,.95);border-color:var(--blue-mid);color:var(--blue)}
 :root[data-drill="glass"] .sheet{background:rgba(255,255,255,.9);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 :root[data-drill="glass"] .sheet-bg{background:rgba(13,27,36,.28)}
+/* 問題と解説：PC は左に問題・右に解説、スマホは問題の下に解説。解説は 判定 → 覚えること(key) → 図 → 正解の理由 → ほかの選択肢 → 関連する知識 */
+:root[data-drill="glass"] .split>.card+.card{margin-top:14px}
+:root[data-drill="glass"] .exp-card{display:none}
+:root[data-drill="glass"] .exp-card.answered{display:block}
+:root[data-drill="glass"] .exp-card .exp{border-top:0;margin-top:0;padding-top:0}
+:root[data-drill="glass"] .exp-card .empty{color:var(--mut);text-align:center;padding:60px 0;margin:0}
+:root[data-drill="glass"] .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:0 0 10px}
+:root[data-drill="glass"] .meta b{color:var(--blue);font-variant-numeric:tabular-nums}
+:root[data-drill="glass"] .meta .dom{background:rgba(8,145,178,.1);color:var(--blue);border-radius:999px;padding:1px 10px;font-weight:600}
+:root[data-drill="glass"] .opt.ng{border-color:var(--red-line)}
+:root[data-drill="glass"] .opt.ng .k,:root[data-drill="glass"] .opt.ng .tag{background:var(--ng-badge);color:var(--ng-ink)}
+:root[data-drill="glass"] .opt.trap{opacity:.62}
+:root[data-drill="glass"] .verdict{display:flex;align-items:baseline;gap:10px;font-family:var(--head);font-weight:700;font-size:18px;margin:0 0 10px}
+:root[data-drill="glass"] .verdict.good{color:var(--blue)} :root[data-drill="glass"] .verdict.bad{color:var(--red)}
+:root[data-drill="glass"] .verdict small{font-family:inherit;font-size:14px;color:var(--sub);font-weight:600}
+:root[data-drill="glass"] .point{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:inset 0 0 0 1px var(--hair);font-weight:600;color:var(--blue-deep);margin:0 0 4px;line-height:1.7}
+:root[data-drill="glass"] .point span{display:block;font-size:12px;color:var(--blue);letter-spacing:.08em;font-weight:700;margin-bottom:2px}
+:root[data-drill="glass"] .exp h5{font-family:var(--head);font-size:14px;color:var(--blue);letter-spacing:.04em;margin:18px 0 6px}
+:root[data-drill="glass"] .exp p{color:var(--sub)}
+:root[data-drill="glass"] .why-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+:root[data-drill="glass"] .why-list li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px}
+:root[data-drill="glass"] .why-list .k{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(100,123,136,.14);color:var(--sub);margin-top:2px}
+:root[data-drill="glass"] .why-list li.mine{box-shadow:inset 0 0 0 1.5px var(--red-line);background:var(--red-soft)}
+:root[data-drill="glass"] .why-list li.mine .k{background:var(--ng-badge);color:var(--ng-ink)}
+:root[data-drill="glass"] .why-list li p{margin:0;font-size:14px;line-height:1.75}
+:root[data-drill="glass"] .why-list li b{color:var(--ink)}
+:root[data-drill="glass"] .exp .deep p:last-child{margin-bottom:0}
+:root[data-drill="glass"] .tries{font-size:12.5px;color:var(--mut);margin-top:12px}
+@media (min-width:1000px){
+  :root[data-drill="glass"] .col{max-width:1180px}
+  :root[data-drill="glass"] .nav-in{max-width:1152px}
+  :root[data-drill="glass"] .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+  :root[data-drill="glass"] .split>.card+.card{margin-top:0}
+  :root[data-drill="glass"] .split>.qcard{position:sticky;top:0}
+  :root[data-drill="glass"] .exp-card{display:block}
+}
 @media (max-width:620px){
   :root[data-drill="glass"] body::after{width:300px;right:-150px;bottom:-60px}
 }
@@ -318,6 +356,7 @@ button,select{font:inherit}
   // 記録はブラウザの localStorage に保存する。build(sync=...) で保存APIを渡したときだけ、
   // そのAPIへ GET / PUT して端末間で同期する（ブラウザだけのときは、ブラウザごとに別の記録になる）
   var SHARE = !D.sync;
+  var GLASS = document.documentElement.getAttribute('data-drill') === 'glass';
   var LKEY = D.key + '-v1';
   var API = D.sync ? D.sync.url : null;
   var SYNC_HEADERS = (D.sync && D.sync.headers) || {};
@@ -534,10 +573,48 @@ button,select{font:inherit}
     }
     // 番号と分母は、いま解いている束の中で数える（全問の通しだけが全問ぶん）
     var dkq = S.mode === 'all' ? qCards : deck().filter(function(x){ return x.type === 'q'; });
+    if (GLASS) return glassQuestionHTML(c, s, a, opts, dkq);
     return '<div class="card"><h4>問題 ' + (dkq.indexOf(c) + 1) + '／' + dkq.length + '<span>' + esc(s.title) + '</span></h4>' +
-      '<div class="card-body">' + (SP && SP.dom[c.id] && SP.dom[c.id] !== s.title ? '<span class="dom-b">分野：' + esc(SP.dom[c.id]) + '</span>' : '') + (s.scenario ? '<details class="scn"' + (scnOpen ? ' open' : '') + '><summary>シナリオ：' + esc(s.title) + '</summary><p>' + esc(s.scenario) + '</p></details>' : '') +
+      '<div class="card-body">' + (a && SP && SP.dom[c.id] && SP.dom[c.id] !== s.title ? '<span class="dom-b">分野：' + esc(SP.dom[c.id]) + '</span>' : '') + (s.scenario ? '<details class="scn"' + (scnOpen ? ' open' : '') + '><summary>シナリオ：' + esc(s.title) + '</summary><p>' + esc(s.scenario) + '</p></details>' : '') +
       '<div class="stem">' + stemHTML(c.stem) + '</div>' + (isMulti(c) && !a ? '<span class="multi-b">' + c.ans.length + 'つ選ぶ（選択中 ' + (sel[c.id]||[]).length + '）</span>' : '') +
       '<ol class="opts">' + opts + '</ol>' + exp + '</div></div>';
+  }
+  // theme='glass' の問題カード。PC では左に問題、右に解説。スマホでは問題の下に解説。
+  // 解説の並び：判定 → この問題で覚えること（key）→ 図 → 正解の理由 → ほかの選択肢（自分の誤答を先頭）→ 関連する知識（deep）
+  // why・deep は '\n' で段落を分けてよい。分野のラベルは解答の後だけ出す（先に見せると答えの手がかりになる）
+  function paras(t, cls){ return String(t).split(/\n+/).filter(Boolean).map(function(x){ return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(x) + '</p>'; }).join(''); }
+  function glassExpHTML(c, a){
+    var ansIdx = (isMulti(c) ? c.ans : [c.ans]).map(function(o){ return c.order.indexOf(o); }).sort();
+    var ansL = ansIdx.map(function(i){ return LET[i]; }).join(' と ');
+    var picked = Array.isArray(a.c) ? a.c : [a.c];
+    var others = c.order.map(function(orig, i){ return {orig:orig, L:LET[i]}; })
+      .filter(function(x){ return !hasAns(c, x.orig); })
+      .map(function(x){
+        var why = x.orig === c.trap ? c.trapwhy : (c.rest && c.rest[x.orig]) || '';
+        return {L:x.L, t:c.opts[x.orig], why:why, mine:picked.indexOf(x.orig) >= 0};
+      })
+      .filter(function(x){ return x.why; });
+    others.sort(function(p, q){ return (q.mine ? 1 : 0) - (p.mine ? 1 : 0); });
+    var li = others.map(function(x){
+      return '<li' + (x.mine ? ' class="mine"' : '') + '><span class="k">' + x.L + '</span><p><b>' + esc(x.t) + (x.mine ? '（あなたの選択）' : '') + '</b><br>' + esc(x.why) + '</p></li>';
+    }).join('');
+    return '<div class="exp" id="exp"><p class="verdict ' + (a.ok ? 'good' : 'bad') + '">' + (a.ok ? '正解' : '不正解') + '<small>正解は ' + ansL + '</small></p>' +
+      (c.key ? '<p class="point"><span>この問題で覚えること</span>' + esc(c.key) + '</p>' : '') +
+      figHTML(c.fig) +
+      '<h5>' + ansL + ' が正解の理由</h5>' + paras(c.why) +
+      (li ? '<h5>ほかの選択肢が外れる理由</h5><ul class="why-list">' + li + '</ul>' : '') +
+      (c.deep ? '<h5>関連する知識</h5><div class="deep">' + paras(c.deep) + '</div>' : '') +
+      (a.tries > 1 ? '<p class="tries">' + a.tries + '回目の解答。初回は' + (a.first ? '正解' : '不正解') + '</p>' : '') + '</div>';
+  }
+  function glassQuestionHTML(c, s, a, opts, dkq){
+    var qcard = '<div class="card qcard"><div class="card-body">' +
+      '<p class="meta"><b>問題 ' + (dkq.indexOf(c) + 1) + '／' + dkq.length + '</b>' + (a ? '<span class="dom">' + esc(SP && SP.dom[c.id] ? SP.dom[c.id] : s.title) + '</span>' : '') + '</p>' +
+      (s.scenario ? '<details class="scn"' + (scnOpen ? ' open' : '') + '><summary>シナリオ：' + esc(s.title) + '</summary><p>' + esc(s.scenario) + '</p></details>' : '') +
+      '<div class="stem">' + stemHTML(c.stem) + '</div>' + (isMulti(c) && !a ? '<span class="multi-b">' + c.ans.length + 'つ選ぶ（選択中 ' + (sel[c.id]||[]).length + '）</span>' : '') +
+      '<ol class="opts">' + opts + '</ol></div></div>';
+    var ecard = '<div class="card exp-card' + (a ? ' answered' : '') + '"><div class="card-body">' +
+      (a ? glassExpHTML(c, a) : '<p class="empty">選択肢を選ぶと、ここに解説が出ます</p>') + '</div></div>';
+    return '<div class="split' + (a ? ' answered' : '') + '">' + qcard + ecard + '</div>';
   }
   function mockDoneHTML(){
     var dk = deck(), ok = 0, ans = 0, per = {};
@@ -691,6 +768,8 @@ button,select{font:inherit}
     if (S.mode === 'wrong') S.pass[c.id] = 1;
     touch(); render(false);
     var exp = document.getElementById('exp');
+    // glass の PC 幅では解説が右の列に出るので、スクロールしない
+    if (GLASS && window.matchMedia('(min-width:1000px)').matches) exp = null;
     if (exp) main.scrollTo({top: Math.max(0, exp.offsetTop - main.clientHeight * 0.35), behavior: 'smooth'});
   }
 

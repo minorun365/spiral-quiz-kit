@@ -96,7 +96,7 @@ def build(Q, *, out, key, title, short, desc='', note='', rate_label='', mock=No
             cards.append(dict(type='q', id=q['id'], sec=s['id'], stem=q['stem'], opts=q['opts'],
                               ans=q['ans'], trap=q['trap'], why=q['why'], trapwhy=q['trapwhy'],
                               deep=q.get('deep', ''), rest={str(k): v for k, v in (q.get('rest') or {}).items()},
-                              fig=q.get('fig'), order=shuffled_order(q['id'], len(q['opts']))))
+                              fig=q.get('fig'), key=q.get('key', ''), order=shuffled_order(q['id'], len(q['opts']))))
 
     sections = [dict(id=s['id'], title=s['title'], rate=(s.get('rate', '') if rate_label else ''),
                      n=len(s['questions']), scenario=s.get('scenario', '')) for s in sections_src]
